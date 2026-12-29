@@ -3,210 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lansy: just talk, everything else happens in the background</title>
-<meta name="description" content="Lansy listens to your call and does the work while people talk: pages, designs, answers, tasks and messages.">
+<title>Lansy: just talk, everything else happens</title>
+<meta name="description" content="Lansy listens to your call and does the work while people talk.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="Just talk. Everything else happens in the background.">
+<meta property="og:title" content="Just talk. Everything else happens.">
 <meta property="og:description" content="Lansy listens to your call and does the work while people talk.">
 <meta property="og:image" content="https://tepastepa.github.io/lansy-next/poster.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="Struve-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Struve;src:url(Struve-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Struve;src:url(Struve-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Struve;src:url(Struve-Semibold.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--ink:#1f1f21;--soft:#6c6c70;--fill:#f4f4f6;--lime:#98f048;--out:cubic-bezier(.23,1,.32,1)}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 18px/1.5 Struve,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
-.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
-h1,h2{font-weight:600;letter-spacing:-.03em;text-wrap:balance}
-h1{font-size:clamp(40px,6.4vw,80px);line-height:1.02}
-h2{font-size:clamp(32px,4.4vw,56px);line-height:1.06}
-.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.4;color:var(--soft);text-wrap:pretty}
-.go{display:inline-flex;align-items:center;height:56px;padding:0 28px;border-radius:28px;background:var(--lime);color:#141519;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,transform .12s var(--out)}
-.go:active{transform:scale(.97)}
-@media(hover:hover){.go:hover{background:#a8f65e}}
-header{display:flex;align-items:center;justify-content:space-between;height:80px}
-.logo{display:flex;align-items:center;gap:4px;text-decoration:none}
-.logo svg:first-child{width:36px;height:36px}.logo svg:last-child{height:30px;width:63px}
-header .go{height:44px;padding:0 20px;font-size:16px}
-.hero{padding:64px 0 0;text-align:center}
-.hero .lead{max-width:640px;margin:24px auto 32px}
-
-/* Окно: на телефоне то же видео, приближенное к нужному месту. */
-.tour{margin-top:64px;padding:24px;border-radius:32px;background:linear-gradient(160deg,#e9fbd2,#98f048 60%,#5fc9a0)}
-.screen{position:relative;aspect-ratio:1280/800;overflow:hidden;border-radius:16px;background:#ecedf1;box-shadow:0 24px 64px -24px rgb(20 40 10/.45)}
-.screen video{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
-.beats{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto auto;gap:8px 24px;margin-top:24px;text-align:left}
-.beat{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start;align-items:start;padding-top:16px;position:relative;font-size:16px;line-height:1.35;color:var(--soft);transition:color .15s ease}
-.beat::before,.beat::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;border-radius:2px;background:#e6e6e9}
-.beat::after{background:var(--ink);transform:scaleX(var(--p,0));transform-origin:0 0}
-.beat b{font-weight:600;color:var(--ink)}
-.beat[aria-current=true]{color:var(--ink)}
-@media(hover:hover){.beat:hover{color:var(--ink)}}
-
-section{padding-top:160px}
-.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:64px}
-.case{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:40px;border-radius:32px;background:var(--fill)}
-.case h3,.steps h3{font-size:26px;line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
-.case .real{align-self:center;width:min(376px,100%);padding:20px;border-radius:24px;background:#fff}
-.case .real img{display:block;width:100%;height:auto}
-
-.apps{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
-.apps .lead{margin-top:24px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.grid span{aspect-ratio:1;display:grid;place-items:center;border-radius:24px;background:var(--fill)}
-.grid img{width:44px;height:44px;object-fit:contain}
-.grid .any{grid-column:span 3;aspect-ratio:auto;padding:0 24px;font-weight:500;text-align:center;line-height:1.3}
-
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
-.facts strong{display:block;font-size:clamp(48px,6vw,80px);line-height:1;font-weight:600;letter-spacing:-.04em}
-.facts p{margin-top:16px;max-width:240px}
-.note{margin-top:40px;color:var(--soft);font-size:16px;max-width:680px}
-
-.next{margin-top:160px;padding:128px 0;background:#10231a;color:#fff}
-.next .lead{color:#a9bdb1;margin-top:24px;max-width:640px}
-.what{margin-top:64px;list-style:none;padding:0}
-.what button{display:block;width:100%;padding:20px 0;font-size:clamp(24px,3.6vw,46px);line-height:1.12;font-weight:600;letter-spacing:-.03em;color:#6f8a7b;transition:color .2s ease;text-wrap:balance}
-.what button[aria-expanded=true]{color:var(--lime)}
-@media(hover:hover){.what button:hover{color:#fff}.what button[aria-expanded=true]:hover{color:var(--lime)}}
-.what .more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .28s var(--out),visibility .28s}
-.what .more>p{overflow:hidden;max-width:640px;font-size:clamp(18px,1.6vw,20px);color:#dbe7e0}
-.what .more>p::after{content:"";display:block;height:20px}
-.what button[aria-expanded=true]+.more{grid-template-rows:1fr;visibility:visible}
-
-.end{padding:160px 0 128px;text-align:center}
-.end .lead{max-width:560px;margin:24px auto 32px}
-footer{padding:32px 0 48px;color:var(--soft);font-size:15px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer a{color:inherit}
-
-@media(max-width:900px){
-  .wrap{width:calc(100% - 40px)}
-  section{padding-top:112px}
-  .hero{padding-top:40px}
-  .tour{margin:48px -8px 0;padding:12px;border-radius:28px}
-  .screen{aspect-ratio:350/440}
-  .screen video{width:1280px;height:800px;transform:translate(calc(var(--x,0)*-1px*var(--s,1)),calc(var(--y,0)*-1px*var(--s,1))) scale(var(--s,1));transition:transform .5s cubic-bezier(.77,0,.175,1)}
-  .beats{display:block;margin-top:20px}
-  .beat{display:none;min-height:96px;width:100%;font-size:18px}
-  .beat[aria-current=true]{display:flex;flex-direction:column;gap:8px}
-  .cases,.apps{grid-template-columns:1fr}
-  .cases{margin-top:40px;gap:16px}
-  .case{min-height:0;padding:28px 24px 24px;gap:28px}
-  .apps{gap:40px}
-  .grid{gap:12px}
-  .grid img{width:36px;height:36px}
-  .facts{grid-template-columns:1fr 1fr;gap:40px 20px;margin-top:40px}
-  .next{margin-top:112px;padding:96px 0}
-  .end{padding:112px 0 96px}
-}
-@media(max-width:420px){header .go{padding:0 16px;font-size:15px}}
-@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;scroll-behavior:auto!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-  <header>
+<section class="hero" id="top">
+  <header class="wrap">
     <a class="logo" href="#top" aria-label="Lansy"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M 20 0 C 27.183 0 30.775 0 33.494 1.453 C 35.641 2.601 37.399 4.359 38.547 6.506 C 40 9.225 40 12.817 40 20 C 40 27.183 40 30.775 38.547 33.494 C 37.399 35.641 35.641 37.399 33.494 38.547 C 30.775 40 27.183 40 20 40 C 12.817 40 9.225 40 6.506 38.547 C 4.359 37.399 2.601 35.641 1.453 33.494 C 0 30.775 0 27.183 0 20 C 0 12.817 0 9.225 1.453 6.506 C 2.601 4.359 4.359 2.601 6.506 1.453 C 9.225 0 12.817 0 20 0 Z M 23.381 9.833 C 21.411 14.335 20.232 18.816 20.232 21.668 C 20.232 23.446 20.809 24.759 21.804 25.604 C 22.764 26.421 23.957 26.668 24.954 26.668 C 26.033 26.668 26.917 26.479 27.764 26.034 C 28.573 25.608 29.286 24.977 30.063 24.227 C 30.262 24.035 30.551 24.01 30.763 24.143 L 30.909 24.234 C 26.942 30.169 22.231 33.335 17.731 33.335 C 14.839 33.335 12.68 32.281 11.213 30.395 C 9.715 28.469 8.842 25.549 8.842 21.667 C 8.842 19.147 9.091 16.667 10.996 11.496 L 9.953 11.112 L 8.911 10.728 C 6.927 16.112 6.62 18.852 6.62 21.667 C 6.62 25.842 7.553 29.31 9.458 31.76 C 11.394 34.248 14.235 35.557 17.731 35.557 C 23.452 35.557 28.883 31.478 33.089 24.962 C 33.596 24.177 33.351 23.14 32.572 22.653 L 31.941 22.259 C 30.841 21.571 29.433 21.746 28.519 22.629 C 27.754 23.367 27.235 23.801 26.729 24.067 C 26.261 24.314 25.747 24.445 24.954 24.445 C 24.284 24.445 23.672 24.275 23.243 23.911 C 22.849 23.576 22.454 22.944 22.454 21.668 C 22.454 19.263 23.497 15.111 25.416 10.724 L 24.398 10.278 Z M 20.616 5.08 C 18.076 10.441 16.378 15.813 15.526 20.641 L 17.714 21.027 C 18.529 16.41 20.163 11.227 22.624 6.032 L 21.62 5.556 Z M 15.614 5.642 C 13.626 9.902 12.209 14.439 11.314 19.421 L 13.501 19.814 C 14.365 15.007 15.726 10.655 17.627 6.581 Z" fill="#87E002" /> <path d="M 24.398 10.278 L 25.416 10.723 C 23.497 15.111 22.454 19.263 22.454 21.667 C 22.454 22.944 22.849 23.576 23.243 23.911 C 23.672 24.275 24.284 24.445 24.954 24.445 C 25.747 24.445 26.261 24.314 26.729 24.067 C 27.235 23.801 27.754 23.367 28.518 22.628 C 29.432 21.746 30.841 21.571 31.941 22.259 L 32.572 22.653 C 33.351 23.14 33.596 24.177 33.089 24.962 C 28.883 31.478 23.452 35.556 17.731 35.556 C 14.235 35.556 11.394 34.248 9.458 31.76 C 7.553 29.31 6.62 25.842 6.62 21.667 C 6.62 18.852 6.927 16.112 8.911 10.727 L 9.953 11.112 L 10.996 11.496 C 9.091 16.667 8.842 19.147 8.842 21.667 C 8.842 25.548 9.715 28.469 11.213 30.395 C 12.68 32.281 14.839 33.334 17.731 33.334 C 22.231 33.334 26.942 30.169 30.908 24.234 L 30.763 24.143 C 30.551 24.01 30.262 24.035 30.063 24.227 C 29.286 24.977 28.573 25.608 27.764 26.034 C 26.917 26.479 26.033 26.667 24.954 26.667 C 23.957 26.667 22.764 26.421 21.804 25.604 C 20.809 24.759 20.232 23.446 20.232 21.667 C 20.232 18.816 21.411 14.335 23.38 9.833 Z M 21.62 5.556 L 22.624 6.031 C 20.163 11.227 18.529 16.41 17.714 21.027 L 15.526 20.641 C 16.378 15.813 18.076 10.441 20.615 5.08 Z M 17.627 6.581 C 15.726 10.655 14.365 15.007 13.501 19.814 L 11.314 19.421 C 12.209 14.439 13.626 9.901 15.614 5.641 Z" fill="#ffffff" /> </svg><svg viewBox="0 0 67 32" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M 33.491 17.576 C 33.491 15.799 32.637 14.818 30.86 14.818 C 29.083 14.818 28.229 15.799 28.229 17.576 L 28.229 25.63 L 23.917 25.63 L 23.917 17.322 C 23.917 13.418 26.448 10.76 30.86 10.76 C 35.272 10.76 37.803 13.418 37.803 17.322 L 37.803 25.63 L 33.491 25.63 Z" fill="currentColor" /> <path d="M 1.711 25.63 L 1.711 8.395 L 0.581 8.181 L 0 8.059 L 0 4.85 L 5.99 4.85 L 5.99 25.63 Z" fill="currentColor" /> <path d="M 43.918 25.973 C 42.847 25.973 41.409 25.881 39.787 25.605 L 39.787 22.545 C 40.888 22.698 42.174 22.821 43.398 22.821 C 45.907 22.821 46.458 22.301 46.458 21.597 C 46.458 20.954 46.091 20.403 44.408 19.883 L 42.969 19.455 C 40.521 18.72 39.787 17.098 39.787 15.293 C 39.787 12.386 41.806 10.794 45.907 10.794 C 47.315 10.794 48.569 10.978 49.64 11.162 L 49.64 14.099 C 47.957 13.885 46.825 13.855 46.274 13.855 C 44.346 13.855 43.826 14.252 43.826 14.773 C 43.826 15.293 44.01 15.461 44.928 15.767 L 46.611 16.318 C 49.549 17.267 50.497 18.843 50.497 21.107 C 50.497 24.443 48.294 25.973 43.918 25.973 Z" fill="currentColor" /> <path d="M 53.857 28.597 L 55.478 28.658 C 57.252 28.658 57.65 28.169 58.476 25.752 L 58.506 25.63 L 55.876 25.63 L 51.104 10.949 L 55.539 10.949 L 59.363 22.633 L 62.666 10.949 L 66.948 10.949 L 62.33 27.159 C 61.351 30.555 59.822 32.114 56.059 32.114 C 55.539 32.114 54.836 32.084 53.857 31.992 Z" fill="currentColor" /> <path d="M 14.069 25.875 C 10.491 25.875 7.738 22.877 7.738 18.473 C 7.738 13.457 11.043 10.762 14.621 10.762 C 15.883 10.762 16.572 11.106 17.6 11.687 L 18.063 10.991 L 21.869 10.991 L 21.869 25.63 L 19.116 25.63 L 18.443 24.162 C 17.097 25.233 16.119 25.875 14.069 25.875 Z M 12.081 18.351 C 12.081 21.073 13.549 22.174 15.752 22.174 C 16.149 22.174 16.73 22.143 17.587 22.021 L 17.586 14.662 C 17.149 14.452 16.518 14.293 16.029 14.293 C 13.46 14.293 12.081 15.659 12.081 18.351 Z" fill="currentColor" /> </svg></a>
-    <a class="go" href="https://t.me/tepastepa">Try it on your call</a>
+    <a class="go ink" href="https://t.me/tepastepa">Try it on your call</a>
   </header>
-</div>
-<main id="top">
-  <div class="wrap hero">
-    <h1>Just talk. Everything else happens in the background.</h1>
-    <p class="lead">Lansy listens to your call and does the work while people are still talking. No bot joins the meeting.</p>
-    <a class="go" href="https://t.me/tepastepa">Try it on your next call</a>
-    <div class="tour">
-      <div class="screen"><video id="v" src="tour.mp4" poster="poster.jpg" muted playsinline autoplay preload="auto" aria-label="Lansy during a launch meeting: notes, a Notion page, a changed date, a page sketch, a calculation and an email"></video></div>
+  <h1>Just talk.</h1>
+  <div class="mac" id="mac">
+    <canvas id="lid" width="1280" height="909" aria-hidden="true"></canvas>
+    <div class="screen" id="screen">
+      <div class="call" id="call">
+        <div class="cam" data-who="0"><video src="cam/1.mp4" muted loop playsinline autoplay></video></div>
+        <div class="cam" data-who="1"><video src="cam/2.mp4" muted loop playsinline autoplay></video></div>
+        <div class="cam" data-who="2"><video src="cam/3.mp4" muted loop playsinline autoplay></video></div>
+      </div>
     </div>
-    <div class="beats" id="beats"></div>
+    <p class="say" id="say" aria-live="off"></p>
+    <div class="corner" id="corner">
+      <div class="card" id="card"><img src="notion.png" alt=""><b>Launch plan</b><button type="button" class="btn dark" id="doit">Do it</button></div>
+      <div class="win" id="win" role="group" aria-label="Lansy">
+        <div class="stage" id="stage"></div>
+        <nav class="dock" id="dock"></nav>
+      </div>
+      <button type="button" class="orb" id="orb" aria-label="Lansy"><svg id="face" fill="none"></svg></button>
+      <svg class="hand" id="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17l4.6-4.3 2.9 6.6 3-1.3-2.9-6.5h6.2z" fill="#141519" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
   </div>
+</section>
 
+<main>
   <section class="wrap">
-    <h2>It acts before anyone asks</h2>
-    <div class="cases">
-      <div class="case"><h3>Someone asks about an old promise. The exact words are already on screen.</h3><div class="real"><img src="past.png" alt="Oliver: What did we promise the partners? Two weeks’ notice before any date change, with a quote from Maya"></div></div>
-      <div class="case"><h3>Two people name different prices. Both appear side by side before the plan is built on the wrong one.</h3><div class="real"><img src="claims.png" alt="Team plan: Maya says $39, Oliver says $29"></div></div>
-      <div class="case"><h3>You pick a date. Lansy sees the clash and finds the nearest free slot.</h3><div class="real"><img src="clash.png" alt="Harbor review moves to 21 January. Oliver is busy at 12:00. Free 22 January, 12:00"></div></div>
-      <div class="case"><h3>“Someone should tell the team.” The message is written and waits for one click.</h3><div class="real"><img src="slack.png" alt="A Slack message to #launch with a Send button"></div></div>
-    </div>
+    <h2>Everything else happens.</h2>
+    <div class="grid" id="now"></div>
   </section>
-
-  <section class="wrap apps">
-    <div>
-      <h2>It connects to the tools you already use</h2>
-      <p class="lead">Pages, designs and tasks appear straight away. Messages and emails leave only after you press Send.</p>
-    </div>
-    <div class="grid">
-      <span><img src="notion.png" alt="Notion"></span><span><img src="figma.png" alt="Figma"></span><span><img src="slack.svg" alt="Slack"></span><span><img src="gmail.png" alt="Gmail"></span>
-      <span><img src="calendar.png" alt="Google Calendar"></span><span><img src="drive.png" alt="Google Drive"></span><span><img src="linear.png" alt="Linear"></span><span><img src="github.png" alt="GitHub"></span>
-      <span><img src="miro.png" alt="Miro"></span><span class="any">and any service with an MCP server</span>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2>From a spoken sentence to finished work</h2>
-    <div class="facts">
-      <div><strong>5 s</strong><p>A cost changed out loud, the calculator recounted</p></div>
-      <div><strong>9 s</strong><p>A landing page sketch on screen</p></div>
-      <div><strong>30 s</strong><p>A page with next steps in Notion</p></div>
-      <div><strong>38 s</strong><p>A design in Figma and a release plan in Notion</p></div>
-    </div>
-    <p class="note">Measured on one live run of the prototype with real Notion and Figma accounts, 29 December 2026.</p>
-  </section>
-
-  <div class="next">
+  <section class="next">
     <div class="wrap">
-      <h2>And this is where it goes</h2>
-      <p class="lead">Not built yet. This is what we are working towards.</p>
-      <ul class="what" id="what"></ul>
+      <h2>Next <span>not built yet</span></h2>
+      <div class="grid" id="then"></div>
     </div>
-  </div>
-
-  <div class="wrap end">
-    <h2>Bring one real meeting</h2>
-    <p class="lead">Lansy is a working prototype on the Mac. We will run it on your call together, and you will see what is done by the end.</p>
-    <a class="go" href="https://t.me/tepastepa">Write on Telegram</a>
-  </div>
+  </section>
+  <section class="end">
+    <h2>Bring one real meeting.</h2>
+    <a class="go ink" href="https://t.me/tepastepa">Try it on your call</a>
+  </section>
 </main>
-<footer class="wrap"><span>Harbor and its team are invented. The interface is real.</span><a href="https://www.linkedin.com/in/stepa-spiridonov-361847291/">LinkedIn</a></footer>
-<script>
-// с какой секунды, фраза, что появилось, куда смотреть на телефоне (x, y, ширина в точках окна)
-const beats=[
- [8.4,'“Nina, can you fix the price today?”','A task with an owner',[964,44,316]],
- [22,'“It would be good to have the launch plan in Notion.”','The page is in Notion',[4,44,344]],
- [32.5,'“We move the launch to 19 January.”','The old date is replaced everywhere',[4,44,344]],
- [42,'“Three plans, side by side.”','The page is drawn and edited live',[348,44,616]],
- [56,'“How many plans cover the ad spend?”','The answer, with the maths',[4,200,344]],
- [63,'“Someone should tell the beta users.”','The email is ready to send',[4,290,344]]]
-// Ролик начинается с 8,4 секунды встречи.
-const CUT=8.4,END=76,v=document.getElementById('v'),box=document.getElementById('beats'),screen=v.parentElement
-beats.forEach(([at,say,got])=>{const b=document.createElement('button');b.type='button';b.className='beat';b.innerHTML=`<span>${say}</span><b>${got}</b>`;b.onclick=()=>{v.currentTime=at-CUT;v.play()};box.append(b)})
-const all=[...box.children];let on=-1
-function look(i){const [x,y,w]=beats[i][3],s=screen.clientWidth/w;v.style.setProperty('--s',s);v.style.setProperty('--x',x);v.style.setProperty('--y',s*(800-y)<screen.clientHeight?0:y)}
-function tick(){const t=v.currentTime+CUT;let i=0;while(i<beats.length-1&&t>=beats[i+1][0])i++
- if(i!==on){on=i;all.forEach((b,k)=>{b.setAttribute('aria-current',k===i);b.style.setProperty('--p',k<i?1:0)});look(i)}
- const a=beats[i][0],z=beats[i+1]?.[0]??END;all[i].style.setProperty('--p',Math.min(1,(t-a)/(z-a)))
- requestAnimationFrame(tick)}
-tick();addEventListener('resize',()=>look(on))
-v.onended=()=>setTimeout(()=>{v.currentTime=0;v.play()},2500)
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.controls=true}
-// Вне экрана ролик не играет.
-new IntersectionObserver(([e])=>{if(v.controls)return;e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.2}).observe(v)
-
-const what=[
- ['The call ends, and the pull request is open','You argue about a feature for ten minutes. Meanwhile Lansy reads the code, builds a version, and the team tries it before saying goodbye.'],
- ['Half of the agenda is closed before you join','Lansy reads the thread, checks the numbers and answers what already has an answer. People meet only for the questions that need people.'],
- ['You argue about a working thing, not about an idea','Every option on the table turns into something you can click: a screen, a price model, a contract with the clause you just proposed.'],
- ['You skip the meeting, your position does not','You tell Lansy what you want and where you will not move. It speaks for you and brings back a decision to approve.'],
- ['One decision changes the whole company','A new price is agreed in one room. The site, the contracts, the roadmap and the sales script follow, each with its owner’s approval.'],
- ['The next meeting starts with results','Agents carry on after everyone hangs up: research, drafts, campaigns, tests. You open the next call and choose from what is ready.']]
-const ul=document.getElementById('what')
-what.forEach(([t,d],i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button" aria-expanded="${!i}">${t}</button><div class="more"><p>${d}</p></div>`;const b=li.firstChild;b.onclick=()=>{const was=b.getAttribute('aria-expanded')==='true';ul.querySelectorAll('button').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!was))};ul.append(li)})
-</script>
+<footer class="wrap"><span>Working prototype for Mac. The scenes are staged.</span><a href="https://www.linkedin.com/in/stepa-spiridonov-361847291/">LinkedIn</a></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
