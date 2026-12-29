@@ -32,7 +32,7 @@ const FACE=['<img src="cam/1.jpg" alt="">','<img src="cam/2.jpg" alt="">','<img 
 // камера спокойная: экран целиком, у важного подъезжает на десятую долю. На телефоне экран целиком не прочесть, там рамка своя
 const PHONE={screen:[376,440,680],corner:[1244,700,392],chat:[310,330,372],stage:[736,380,548],low:[310,560,372]}
 const MOVES=[[.1,.8,'screen'],[1.4,1.8,'corner'],[2.75,3.2,'chat'],[4.75,5.15,'stage'],[6.25,6.6,'low'],[7.95,8.65,'end']]
-const LEN=8.8;document.documentElement.style.setProperty('--len',LEN)
+const head=document.querySelector('header');const LEN=8.8;document.documentElement.style.setProperty('--len',LEN)
 let W,H,cams
 function measure(){W=view.clientWidth;H=view.clientHeight
  // видимый корпус: по ширине 1660, от верха крышки до низа основания 1290
@@ -54,6 +54,8 @@ function speak(u){const i=SAY.findIndex(s=>u>=s[0]&&u<s[2])
 
 function render(u){
  const c=camera(u);world.style.transform=`translate(${(W/2-c.x*c.s).toFixed(2)}px,${(H/2-c.y*c.s).toFixed(2)}px) scale(${c.s.toFixed(5)})`
+ // шапка уступает место, когда экран Мака заходит под неё
+ const hd=clamp((H/2-(c.y+28)*c.s-36)/24);head.style.opacity=hd;head.style.pointerEvents=hd<.5?'none':''
  const h=part(u,.05,.4);title.style.opacity=1-h;title.style.transform=`translateY(${-h*60}px)`
  speak(u)
  // Ланси: карточка выезжает из угла, курсор жмёт, окно вырастает из круга
